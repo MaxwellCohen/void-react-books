@@ -1,8 +1,8 @@
 {
   "framework": "void-react",
   "repo": "void-react-books",
-  "commit": "ef7ed00e8fc46a456ee4613ae7d096c00f31d5db",
-  "ranAt": "2026-11-28T17:50:58.573Z",
+  "commit": "4efd63c55e4875464436bc21704cb59bdf299c1b",
+  "ranAt": "2026-11-28T17:51:59.208Z",
   "results": {
     "css-inlining": {
       "claimedLabel": "manual",
@@ -29,28 +29,28 @@
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "routing.headers Cache-Control public, max-age=4, s-maxage=4 (https://void.cloud/guide/edge/headers); ISR revalidate is Cloudflare/Void-platform only (https://void.cloud/guide/edge/revalidation)",
-      "evidence": "Cache-Control \"public, max-age=4, s-maxage=4\"; browser fetch within TTL reused 2026-11-28T17:50:36.813Z; after TTL got 2026-11-28T17:50:41.414Z; node server re-renders each uncached request: true",
+      "evidence": "Cache-Control \"public, max-age=4, s-maxage=4\"; browser fetch within TTL reused 2026-11-28T17:51:37.750Z; after TTL got 2026-11-28T17:51:42.354Z; node server re-renders each uncached request: true",
       "test": "feature-tests/caching.spec.ts"
     },
     "route-prefetching": {
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "@void/react <Link prefetch=\"hover\"> (https://void.cloud/guide/pages-routing/overview#prefetching)",
-      "evidence": "hover sent 1 request(s) to /feature-tests/prefetch-target (X-VoidPages: true) 326ms before the click; 0 more after click; client nav ok",
+      "evidence": "hover sent 1 request(s) to /feature-tests/prefetch-target (X-VoidPages: true) 327ms before the click; 0 more after click; client nav ok",
       "test": "feature-tests/route-prefetching.spec.ts"
     },
     "islands": {
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "*.island.tsx page + import X from './_counter' with { island: 'load' } (https://void.cloud/guide/pages-routing/islands)",
-      "evidence": "island clicked to 2 after hydration; marker in 0 of 13 JS files (rolldown-runtime-Dl_DZoUm.js, preload-helper-DdBB-4Xk.js, islands-client-ypBCI7R8.js, serialize-BmB4BfKu-DI9dabdO.js, client-DrNF0to-.js, _counter-BHIfMIb7.js, _counter-DGta9nnZ.js, react-BsTmKYot.js, jsx-runtime-CDeO8eVo.js, client-DORHsjDv.js, react-dom-BcZdzabq.js, client-BG_aGg4F.js, react-B6lxJ6GL.js); page-data script present: false",
+      "evidence": "island clicked to 2 after hydration; marker in 0 of 13 JS files (rolldown-runtime-Dl_DZoUm.js, preload-helper-DdBB-4Xk.js, islands-client-C1aK5ETS.js, serialize-BmB4BfKu-DI9dabdO.js, client-BXIK9sTs.js, _counter-BHIfMIb7.js, _counter-DGta9nnZ.js, jsx-runtime-CDeO8eVo.js, react-BsTmKYot.js, client-DORHsjDv.js, react-dom-BcZdzabq.js, client-BG_aGg4F.js, react-B6lxJ6GL.js); page-data script present: false",
       "test": "feature-tests/islands.spec.ts"
     },
     "render-modes": {
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "default per-request SSR + export const ssr = false (client-only) (https://void.cloud/guide/pages-routing/overview)",
-      "evidence": "SSR timestamps 2026-11-28T17:50:45.417Z != 2026-11-28T17:50:45.441Z; ssr=false HTML has no component markup, browser rendered it with loader data. Prerender not tested: on target node, edge prerender is not served",
+      "evidence": "SSR timestamps 2026-11-28T17:51:46.395Z != 2026-11-28T17:51:46.420Z; ssr=false HTML has no component markup, browser rendered it with loader data. Prerender not tested: on target node, edge prerender is not served",
       "test": "feature-tests/render-modes.spec.ts"
     },
     "reactivity": {
@@ -85,7 +85,7 @@
       "claimedLabel": "first-party",
       "status": "pass",
       "method": "defer() in the .server.ts loader, read with use() inside <Suspense> (https://void.cloud/guide/pages-routing/loaders#deferred-props)",
-      "evidence": "first bytes 13ms (shell + FAST_VALUE + Suspense fallback at 13ms), slow value at 2011ms in the same response (end 2011ms); React boundary aborted with VOID_DEFERRED_SHELL and filled on the client",
+      "evidence": "first bytes 16ms (shell + FAST_VALUE + Suspense fallback at 16ms), slow value at 2012ms in the same response (end 2013ms); React boundary aborted with VOID_DEFERRED_SHELL and filled on the client",
       "test": "feature-tests/streaming-ssr.spec.ts"
     },
     "early-hints": {
