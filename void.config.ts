@@ -6,8 +6,9 @@ const description =
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((t==="system"||!t)&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`
 
 export default defineConfig({
-  // Node.js server build: `vite build` writes dist/ssr/index.js (run with `npm start`).
-  target: 'node',
+  // Default Void target: Cloudflare Workers, deployed with `void deploy`.
+  cloudflare: { name: 'void-react-books' },
+  worker: { compatibility_date: '2026-11-01', compatibility_flags: ['nodejs_compat'] },
   head: {
     title: 'Void Books',
     htmlAttrs: { lang: 'en' },

@@ -6,3 +6,6 @@ dist
 
 *.tsbuildinfo
 .void-wrangler.jsonc
+.cloudflare/
+.void/
+.wrangler/

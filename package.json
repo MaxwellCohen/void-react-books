@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "vite dev --port 4310",
     "build": "vite build",
-    "start": "node --env-file-if-exists=.env scripts/start.mjs",
-    "preview": "vite build && PORT=4310 node --env-file-if-exists=.env scripts/start.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "void deploy --platform cloudflare",
+    "preview": "vite build && vite preview"
   },
   "dependencies": {
     "@ariakit/react": "^0.4.44",

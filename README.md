@@ -1,5 +1,7 @@
 # Void Books (React)
 
+> `main` now builds for Cloudflare Workers (the Void default) and deploys with `void deploy`; see [Deploy](#deploy). Notes below about `target: "node"` and `npm start` describe the earlier local Node build.
+
 The Books demo on [Void](https://void.cloud) 1.12 Pages mode with the React adapter (`@void/react`).
 Book list at `/` (search, filters, pagination in the URL), detail at `/<id>`. Markup, styles, data
 layer and preview catalog come from `vike-books`.
@@ -35,3 +37,10 @@ file other than `.env` (including `.env.example`) exists.
 - `void.config.ts`: target, site-wide head (fonts, theme script, body classes).
 - `middleware/01.public-files.ts`: serves `public/` root files (`/icon.svg`) before routing, because
   on the Node target the `/[id]` page otherwise shadows them with a 404.
+
+## Deploy
+
+`main` deploys to Cloudflare Workers at https://void-react-books.to-email-max.workers.dev with
+`void deploy` from `.github/workflows/void-deploy.yml` on every push. The workflow needs the
+`CLOUDFLARE_API_TOKEN` and `POSTGRES_URL` secrets and the `CLOUDFLARE_ACCOUNT_ID` variable.
+`POSTGRES_URL` is stored as a Worker secret; without it the app shows the preview catalog.
