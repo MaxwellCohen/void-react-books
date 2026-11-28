@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Connect to Cloudflare
+        run: npx void connect --platform cloudflare
       - name: Deploy
         run: npx void deploy --platform cloudflare
       - name: Set POSTGRES_URL once
