@@ -1,0 +1,38 @@
+{
+  "name": "void-react-books",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 4310",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env scripts/start.mjs",
+    "preview": "vite build && PORT=4310 node --env-file-if-exists=.env scripts/start.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ariakit/react": "^0.4.44",
+    "@hono/node-server": "^2.1.11",
+    "@neondatabase/serverless": "^1.2.2",
+    "@void/react": "^1.12.2",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.83.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.6",
+    "tailwind-merge": "^3.7.1",
+    "thumbhash": "^0.1.1",
+    "unlazy": "^2.0.1",
+    "void": "^1.12.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0"
+  }
+}
