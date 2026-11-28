@@ -6,3 +6,8 @@ dist
 
 *.tsbuildinfo
 .void-wrangler.jsonc
+.cloudflare
+void.lock.json
+feature-tests/report*.json
+feature-tests/test-results
+test-results

@@ -1,0 +1,6 @@
+.ft-inline-box {
+  /* FT_INLINE_CSS_MARKER */
+  border: 2px solid rgb(37, 99, 235);
+  padding: 1rem;
+  color: rgb(37, 99, 235);
+}

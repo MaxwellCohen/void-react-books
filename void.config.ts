@@ -7,7 +7,8 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t
 
 export default defineConfig({
   // Node.js server build: `vite build` writes dist/ssr/index.js (run with `npm start`).
-  target: 'node',
+  // VOID_TARGET=cloudflare|bun builds the other hosts (feature-tests/multi-host-deployment).
+  target: (process.env.VOID_TARGET as 'node' | 'cloudflare' | undefined) ?? 'node',
   head: {
     title: 'Void Books',
     htmlAttrs: { lang: 'en' },
@@ -25,13 +26,16 @@ export default defineConfig({
     ],
     link: [
       { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap',
-      },
     ],
     script: [{ innerHTML: themeScript }],
+  },
+  // Google Fonts are added per request in middleware/02.head.ts so /feature-tests stays self-hosted.
+  routing: {
+    headers: {
+      '/feature-tests/caching': ['Cache-Control: public, max-age=4, s-maxage=4'],
+      '/feature-tests/early-hints': [
+        'Link: </ft-third-party.js>; rel=preload; as=script, </icon.svg>; rel=preload; as=image',
+      ],
+    },
   },
 })

@@ -1,0 +1,3 @@
+import { defineHandler } from 'void'
+
+export const loader = defineHandler(() => ({ at: new Date().toISOString() }))

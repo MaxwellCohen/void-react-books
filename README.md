@@ -35,3 +35,10 @@ file other than `.env` (including `.env.example`) exists.
 - `void.config.ts`: target, site-wide head (fonts, theme script, body classes).
 - `middleware/01.public-files.ts`: serves `public/` root files (`/icon.svg`) before routing, because
   on the Node target the `/[id]` page otherwise shadows them with a 404.
+
+## Feature tests (branch `feature-tests`)
+
+`npm run test:features` builds, serves the production build on port 4310, runs the Playwright
+specs in `feature-tests/` and writes `feature-tests/results.json`. See `feature-tests/README.md`.
+On this branch Google Fonts are added by `middleware/02.head.ts` (skipped under `/feature-tests`),
+and `VOID_TARGET` picks the build target (default `node`).

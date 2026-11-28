@@ -1,0 +1,99 @@
+{
+  "framework": "void-react",
+  "repo": "void-react-books",
+  "commit": "ef7ed00e8fc46a456ee4613ae7d096c00f31d5db",
+  "ranAt": "2026-11-28T17:50:58.573Z",
+  "results": {
+    "css-inlining": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "Vite '?inline' CSS import rendered as React 19 <style href precedence>; Void has no CSS-inlining option and does not document ?inline (https://void.cloud/reference/config)",
+      "evidence": "inline <style data-href=\"ft-inline-css\"> (67 B) holds .ft-inline-box; 0 stylesheet links, none with it; computed border rgb(37, 99, 235)",
+      "test": "feature-tests/css-inlining.spec.ts"
+    },
+    "font-optimization": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "Fontsource @fontsource-variable/geist imported in the page + <link rel=preload as=font> from Void head() (https://void.cloud/guide/pages-routing/head)",
+      "evidence": "0 Google requests; 5 @font-face rules with font-display: swap; preload /assets/geist-latin-wght-normal-BgDaEnEv.woff2 (200); fonts fetched: /assets/geist-latin-wght-normal-BgDaEnEv.woff2",
+      "test": "feature-tests/font-optimization.spec.ts"
+    },
+    "image-pipeline": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "vite-imagetools ?w=320;640;960&format=avif|webp&as=srcset in <picture>, hand-set width/height/loading=lazy; Void has no image API (https://void.cloud/reference/config)",
+      "evidence": "srcset widths 320w/640w/960w, 320x480, offscreen loading=lazy (/assets/cover-DkqZq-Cg.avif fetched only after scrolling); content-types image/webp, image/avif; browser picked /assets/cover-EVOrJ0pr.avif",
+      "test": "feature-tests/image-pipeline.spec.ts"
+    },
+    "caching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "routing.headers Cache-Control public, max-age=4, s-maxage=4 (https://void.cloud/guide/edge/headers); ISR revalidate is Cloudflare/Void-platform only (https://void.cloud/guide/edge/revalidation)",
+      "evidence": "Cache-Control \"public, max-age=4, s-maxage=4\"; browser fetch within TTL reused 2026-11-28T17:50:36.813Z; after TTL got 2026-11-28T17:50:41.414Z; node server re-renders each uncached request: true",
+      "test": "feature-tests/caching.spec.ts"
+    },
+    "route-prefetching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "@void/react <Link prefetch=\"hover\"> (https://void.cloud/guide/pages-routing/overview#prefetching)",
+      "evidence": "hover sent 1 request(s) to /feature-tests/prefetch-target (X-VoidPages: true) 326ms before the click; 0 more after click; client nav ok",
+      "test": "feature-tests/route-prefetching.spec.ts"
+    },
+    "islands": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "*.island.tsx page + import X from './_counter' with { island: 'load' } (https://void.cloud/guide/pages-routing/islands)",
+      "evidence": "island clicked to 2 after hydration; marker in 0 of 13 JS files (rolldown-runtime-Dl_DZoUm.js, preload-helper-DdBB-4Xk.js, islands-client-ypBCI7R8.js, serialize-BmB4BfKu-DI9dabdO.js, client-DrNF0to-.js, _counter-BHIfMIb7.js, _counter-DGta9nnZ.js, react-BsTmKYot.js, jsx-runtime-CDeO8eVo.js, client-DORHsjDv.js, react-dom-BcZdzabq.js, client-BG_aGg4F.js, react-B6lxJ6GL.js); page-data script present: false",
+      "test": "feature-tests/islands.spec.ts"
+    },
+    "render-modes": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "default per-request SSR + export const ssr = false (client-only) (https://void.cloud/guide/pages-routing/overview)",
+      "evidence": "SSR timestamps 2026-11-28T17:50:45.417Z != 2026-11-28T17:50:45.441Z; ssr=false HTML has no component markup, browser rendered it with loader data. Prerender not tested: on target node, edge prerender is not served",
+      "test": "feature-tests/render-modes.spec.ts"
+    },
+    "reactivity": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "@preact/signals-react signal passed as a JSX child; React has no fine-grained reactivity (https://void.cloud/integrations/react)",
+      "evidence": "3 clicks: bound text 0 -> 3, component render counter stayed at 1 (@preact/signals-react signal as JSX child)",
+      "test": "feature-tests/reactivity.spec.ts"
+    },
+    "bundle-analysis": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "rollup-plugin-visualizer on the client environment when ANALYZE=1; Void documents no analyzer (https://void.cloud/reference/cli)",
+      "evidence": "dist/stats.html (926634 B) + dist/stats.json with 2558 client modules",
+      "test": "feature-tests/bundle-analysis.spec.ts"
+    },
+    "third-party-scripts": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "head() script { src, defer } with a local stand-in; no Void script-loading strategy (https://void.cloud/guide/pages-routing/head)",
+      "evidence": "<script src=\"/ft-third-party.js\" defer=\"defer\"> (in head: true); global set with document.readyState=\"interactive\", so it did not block parsing",
+      "test": "feature-tests/third-party-scripts.spec.ts"
+    },
+    "multi-host-deployment": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config target node | bun | cloudflare (https://void.cloud/reference/config#target, https://void.cloud/integrations/nodejs-bun-deno)",
+      "evidence": "built cloudflare (.cloudflare/output/v1/workers/default/bundle/index.js), bun (dist/ssr/index.js uses Bun.serve), node (dist/ssr/index.js uses @hono/node-server)",
+      "test": "feature-tests/multi-host-deployment.spec.ts"
+    },
+    "streaming-ssr": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "defer() in the .server.ts loader, read with use() inside <Suspense> (https://void.cloud/guide/pages-routing/loaders#deferred-props)",
+      "evidence": "first bytes 13ms (shell + FAST_VALUE + Suspense fallback at 13ms), slow value at 2011ms in the same response (end 2011ms); React boundary aborted with VOID_DEFERRED_SHELL and filled on the client",
+      "test": "feature-tests/streaming-ssr.spec.ts"
+    },
+    "early-hints": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "Void sends no 103 or Link headers; hand-written Link: rel=preload via routing.headers (https://void.cloud/guide/edge/headers)",
+      "evidence": "103 seen: false; Link on / = none, /5333265 = none; /feature-tests/early-hints Link (manual routing.headers rule) = </ft-third-party.js>; rel=preload; as=script, </icon.svg>; rel=preload; as=image",
+      "test": "feature-tests/early-hints.spec.ts"
+    }
+  }
+}
